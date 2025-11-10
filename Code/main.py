@@ -29,15 +29,18 @@ Enter your guess: 1573
 '''
 
 print('Wecome to Code Breaker, a fun terminal game designed to challenge you analytical thinking.')
-def level_selecting():
-    while level > 4:
-        try:    
-            level = int(input('What level of Code Breaker are you going to attempt 1-4: '))
-            for i in range(level):
-                choice = random.randint(0, 9)
-                guess = int(input(f'Enter your guess (must be = to {level}): '))
-                for est in guess:
-                    if est == guess[choice]:
-                         
+def game():
+    for num in range(4):
+        correct = random.randint(0,9):
+    while True:
+        try:
+            digit = int(input('Enter your guess (must be four digits): '))
+            if len(digit) != 4:
+                print('Your guess is incorrect please try again')
+                break
+            else:
+                
         except ValueError:
-            print('Value entered is not an integer')    
+            print('Must be a digit')
+
+game()
