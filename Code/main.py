@@ -30,17 +30,24 @@ Enter your guess: 1573
 
 print('Wecome to Code Breaker, a fun terminal game designed to challenge you analytical thinking.')
 def game():
+    count = 0
     for num in range(4):
-        correct = random.randint(0,9):
+        correct = random.randint(0,9)
     while True:
         try:
-            digit = int(input('Enter your guess (must be four digits): '))
-            if len(digit) != 4:
+            digits = []
+            num = int(input('Enter your guess (must be four digits): '))
+            digits.append(num)
+            if len(digits) != 4:
                 print('Your guess is incorrect please try again')
                 break
             else:
-                
+                for digit in digits:
+                    count += 1
+                    if digit in correct:
+                        print('One digit is correct. but not in the right position')
         except ValueError:
             print('Must be a digit')
 
 game()
+
